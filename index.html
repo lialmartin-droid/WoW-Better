@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15171c" />
+    <meta name="description" content="Soukromý deník a plánovač postav Hordy ve WoW Forever." />
+    <title>Horde Ledger — WoW Forever</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
+    <div class="page-glow glow-left" aria-hidden="true"></div>
+    <div class="page-glow glow-right" aria-hidden="true"></div>
+
+    <header class="app-header">
+      <div class="brand-lockup" aria-label="Horde Ledger — WoW Forever">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <div>
+          <p class="eyebrow">WoW Forever · Horda</p>
+          <h1>Horde Ledger</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="button button-quiet header-label" type="button" data-action="open-data">Data</button>
+        <button class="button button-primary" type="button" data-action="add-log">+ Záznam</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="dashboard" class="app-view is-active" data-view="dashboard" aria-labelledby="dashboard-title">
+        <div class="hero-panel">
+          <div>
+            <p class="eyebrow">Osobní herní deník</p>
+            <h2 id="dashboard-title">Tvoje družina, vždy po ruce.</h2>
+            <p class="hero-copy">Sleduj postup, plánuj další krok a uchovej si poznámky z Azerothu. Všechno jde upravit přímo v aplikaci.</p>
+          </div>
+          <button class="button button-secondary" type="button" data-action="add-character">+ Přidat postavu</button>
+        </div>
+
+        <div id="summaryCards" class="summary-grid" aria-label="Rychlý přehled"></div>
+
+        <section class="panel filter-panel" aria-label="Filtrování postav">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">Průzkumník</p>
+              <h2>Najdi, co zrovna potřebuješ</h2>
+            </div>
+          </div>
+          <div class="filter-grid">
+            <label class="field field-search">
+              <span>Hledat ve všech záznamech</span>
+              <input id="globalSearch" type="search" autocomplete="off" placeholder="Postava, quest, dungeon, poznámka…" />
+            </label>
+            <label class="field">
+              <span>Classa</span>
+              <select id="classFilter"></select>
+            </label>
+            <label class="field">
+              <span>Role</span>
+              <select id="roleFilter"></select>
+            </label>
+            <label class="field">
+              <span>Stav postupu</span>
+              <select id="statusFilter"></select>
+            </label>
+          </div>
+          <div id="searchResults" class="search-results" aria-live="polite"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="roster-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Výprava</p>
+              <h2 id="roster-title">Postavy</h2>
+            </div>
+            <span id="characterCount" class="count-label"></span>
+          </div>
+          <div id="characterGrid" class="character-grid"></div>
+        </section>
+      </section>
+
+      <section id="journal" class="app-view" data-view="journal" aria-labelledby="journal-title" hidden>
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Průběžný zápis</p>
+            <h2 id="journal-title">Deník expení</h2>
+            <p>Krátké záznamy o levelech, lokaci, čase i tom, co se povedlo.</p>
+          </div>
+          <button class="button button-primary" type="button" data-action="add-log">+ Přidat zápis</button>
+        </div>
+        <div class="panel toolbar">
+          <label class="field field-inline">
+            <span>Postava</span>
+            <select id="journalCharacterFilter"></select>
+          </label>
+          <label class="field field-inline">
+            <span>Řazení</span>
+            <select id="journalSort">
+              <option value="newest">Nejnovější první</option>
+              <option value="oldest">Nejstarší první</option>
+            </select>
+          </label>
+        </div>
+        <div id="journalList" class="timeline-list"></div>
+      </section>
+
+      <section id="progress" class="app-view" data-view="progress" aria-labelledby="progress-title" hidden>
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Cesta světem</p>
+            <h2 id="progress-title">Questy a dungeony</h2>
+            <p>Jedním klepnutím posouvej stav od plánu až po splnění.</p>
+          </div>
+          <button id="progressAddButton" class="button button-primary" type="button" data-action="add-progress">+ Přidat položku</button>
+        </div>
+        <div class="segmented" aria-label="Typ postupu">
+          <button type="button" class="is-selected" data-progress-kind="quest">Questy</button>
+          <button type="button" data-progress-kind="dungeon">Moje dungeony</button>
+          <button type="button" data-progress-kind="guide">Kam do dungeonu</button>
+        </div>
+        <div id="progressToolbar" class="panel toolbar progress-toolbar">
+          <label class="field field-inline">
+            <span>Postava</span>
+            <select id="progressCharacterFilter"></select>
+          </label>
+          <label class="field field-inline">
+            <span>Stav</span>
+            <select id="progressStatusFilter"></select>
+          </label>
+        </div>
+        <div id="progressList" class="progress-list"></div>
+        <div id="dungeonGuide" hidden></div>
+      </section>
+
+      <section id="planning" class="app-view" data-view="planning" aria-labelledby="planning-title" hidden>
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Před další výpravou</p>
+            <h2 id="planning-title">Talenty, výbava a místa</h2>
+            <p>Volný plánovač — žádná náhrada databází, jen tvoje vlastní rozhodnutí a poznámky.</p>
+          </div>
+        </div>
+        <div class="segmented plan-tabs" aria-label="Část plánování">
+          <button type="button" class="is-selected" data-plan-view="talents">Talenty</button>
+          <button type="button" data-plan-view="gear">Výbava</button>
+          <button type="button" data-plan-view="places">Trenéři a místa</button>
+        </div>
+        <div id="planningToolbar" class="planning-toolbar"></div>
+        <div id="planningContent"></div>
+      </section>
+
+      <section id="compare" class="app-view" data-view="compare" aria-labelledby="compare-title" hidden>
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Pohled vedle sebe</p>
+            <h2 id="compare-title">Porovnání postav</h2>
+            <p>Rychle uvidíš, kdo má jaký cíl, role, profese a rozpracované věci.</p>
+          </div>
+        </div>
+        <div class="panel compare-controls">
+          <label class="field">
+            <span>První postava</span>
+            <select id="compareOne"></select>
+          </label>
+          <label class="field">
+            <span>Druhá postava</span>
+            <select id="compareTwo"></select>
+          </label>
+        </div>
+        <div id="compareGrid" class="compare-grid"></div>
+      </section>
+
+      <section id="legacy" class="app-view" data-view="legacy" aria-labelledby="legacy-title" hidden>
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Společný postup účtu</p>
+            <h2 id="legacy-title">Legacy body</h2>
+            <p>Označ si získané body, sleduj jednotlivé kroky a naplánuj si, co dokončit příště.</p>
+          </div>
+        </div>
+        <div id="legacyContent"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Hlavní navigace">
+      <button type="button" class="nav-item is-active" data-nav="dashboard"><span aria-hidden="true">◆</span> Přehled</button>
+      <button type="button" class="nav-item" data-nav="journal"><span aria-hidden="true">▤</span> Deník</button>
+      <button type="button" class="nav-item" data-nav="progress"><span aria-hidden="true">✓</span> Postup</button>
+      <button type="button" class="nav-item" data-nav="planning"><span aria-hidden="true">✦</span> Plán</button>
+      <button type="button" class="nav-item" data-nav="compare"><span aria-hidden="true">◫</span> Srovnat</button>
+      <button type="button" class="nav-item" data-nav="legacy"><span aria-hidden="true">◇</span> Legacy</button>
+    </nav>
+
+    <dialog id="editorDialog" class="dialog-shell" aria-labelledby="dialogTitle"></dialog>
+    <dialog id="dataDialog" class="dialog-shell data-dialog" aria-labelledby="dataTitle">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-title-row">
+          <div>
+            <p class="eyebrow">Tvoje data</p>
+            <h2 id="dataTitle">Záloha a obnova</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Zavřít okno">×</button>
+        </div>
+        <p class="dialog-intro">Záznamy zůstávají v tomto prohlížeči. Pro přenos na jiné zařízení nebo jistotu si pravidelně stáhni JSON zálohu.</p>
+        <div class="data-actions">
+          <button class="button button-primary" type="button" data-action="export-json">Stáhnout zálohu JSON</button>
+          <button class="button button-secondary" type="button" data-action="export-csv">Exportovat přehled CSV</button>
+          <label class="button button-quiet file-button">Obnovit ze zálohy<input id="restoreInput" type="file" accept="application/json,.json" /></label>
+        </div>
+        <div class="data-note">
+          <strong>Tip:</strong> JSON obsahuje všechno včetně vlastních poznámek. CSV je vhodné pro rychlé otevření v tabulce.
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="world-data.js" defer></script>
+    <script src="features.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
